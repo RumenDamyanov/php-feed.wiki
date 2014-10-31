@@ -12,6 +12,8 @@ Route::get('feed', function(){
     // check if there is cached feed and build new only if is not
     if (!$feed->isCached())
     {
+       // creating rss feed with our most recent 20 posts
+       $posts = DB::table('posts')->orderBy('created_at', 'desc')->take(20)->get();
 
        // set your feed's title, description, link, pubdate and language
        $feed->title = 'Your title';
@@ -19,13 +21,10 @@ Route::get('feed', function(){
        $feed->logo = 'http://yoursite.tld/logo.jpg';
        $feed->link = URL::to('feed');
        $feed->setDateFormat('datetime'); // 'datetime', 'timestamp' or 'carbon'
-       $feed->pubdate = $posts[0]->created;
+       $feed->pubdate = $posts[0]->created_at;
        $feed->lang = 'en';
        $feed->setShortening(true); // true or false
        $feed->setTextLimit(100); // maximum length of description text
-
-       // creating rss feed with our most recent 20 posts
-       $posts = DB::table('posts')->orderBy('created', 'desc')->take(20)->get();
 
        foreach ($posts as $post)
        {
