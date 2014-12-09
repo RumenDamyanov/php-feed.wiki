@@ -1,4 +1,4 @@
-## Custom View
+## Example
 
 If you're not happy with the default views that come with the package or need to add new tags, you can render your own views but be sure that you use the correct xml and correct format(atom/rss) etc.
 
