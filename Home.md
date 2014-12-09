@@ -4,4 +4,4 @@
 
 [How to generate basic feed (with optional caching)](https://github.com/RoumenDamianoff/laravel-feed/wiki/basic-feed)
 
-How to create feed with custom structure
+[How to use custom view for your feed (with optional caching)](https://github.com/RoumenDamianoff/laravel-feed/wiki/How-to-use-custom-view)
