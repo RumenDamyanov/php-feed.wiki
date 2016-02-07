@@ -4,7 +4,7 @@
 Route::get('feed', function(){
 
     // create new feed
-    $feed = Feed::make();
+    $feed = App::make("feed");
 
     // cache the feed for 60 minutes (second parameter is optional)
     $feed->setCache(60, 'laravelFeedKey');
