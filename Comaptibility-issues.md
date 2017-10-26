@@ -1,0 +1,1 @@
+Please tell its version compatibilities as I have laravel 5.4 version and it is not installing
