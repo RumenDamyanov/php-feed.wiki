@@ -26,7 +26,7 @@ You can use ```media:content``` tag with ```$feed->addArray()``` (this is still 
 
 ```php
 // add item as array with custom tags
-$feed->addArray([
+$feed->addItem([
 'title' => 'someTitle',
 'author' => 'someAuthor',
 'url' => 'https://someUrl.dev',
