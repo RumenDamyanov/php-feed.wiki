@@ -1,61 +1,179 @@
-## Example
+# Basic Feed Example
+
+This example shows the simplest way to create RSS and Atom feeds using the php-feed package.
+
+## Quick Start
+
+The fastest way to create a feed is using the factory method:
 
 ```php
-Route::get('feed', function(){
+<?php
+require 'vendor/autoload.php';
 
-    // create new feed
-    $feed = App::make("feed");
+use Rumenx\Feed\FeedFactory;
 
-    // multiple feeds are supported
-    // if you are using caching you should set different cache keys for your feeds
+// Create a new feed instance
+$feed = FeedFactory::create();
 
-    // cache the feed for 60 minutes (second parameter is optional)
-    $feed->setCache(60, 'laravelFeedKey');
+// Set feed metadata
+$feed->setTitle('My Blog Feed');
+$feed->setDescription('Latest posts from my blog');
+$feed->setLink('https://example.com');
+$feed->setLanguage('en');
 
-    // check if there is cached feed and build new only if is not
-    if (!$feed->isCached())
-    {
-       // creating rss feed with our most recent 20 posts
-       $posts = \DB::table('posts')->orderBy('created_at', 'desc')->take(20)->get();
+// Add items to the feed
+$feed->addItem([
+    'title' => 'Welcome to My Blog',
+    'author' => 'John Doe',
+    'link' => 'https://example.com/welcome',
+    'pubdate' => '2025-01-15T10:00:00Z',
+    'description' => 'This is my first blog post. Welcome to my website!'
+]);
 
-       // set your feed's title, description, link, pubdate and language
-       $feed->title = 'Your title';
-       $feed->description = 'Your description';
-       $feed->logo = 'http://yoursite.tld/logo.jpg';
-       $feed->link = url('feed');
-       $feed->setDateFormat('datetime'); // 'datetime', 'timestamp' or 'carbon'
-       $feed->pubdate = $posts[0]->created_at;
-       $feed->lang = 'en';
-       $feed->setShortening(true); // true or false
-       $feed->setTextLimit(100); // maximum length of description text
+$feed->addItem([
+    'title' => 'Learning PHP Feeds',
+    'author' => 'John Doe', 
+    'link' => 'https://example.com/php-feeds',
+    'pubdate' => '2025-01-10T14:30:00Z',
+    'description' => 'A guide to creating RSS and Atom feeds in PHP.'
+]);
 
-       foreach ($posts as $post)
-       {
-           // set item's title, author, url, pubdate, description, content, enclosure (optional)*
-           $feed->add($post->title, $post->author, URL::to($post->slug), $post->created, $post->description, $post->content);
-       }
-
-    }
-
-    // first param is the feed format
-    // optional: second param is cache duration (value of 0 turns off caching)
-    // optional: you can set custom cache key with 3rd param as string
-    return $feed->render('atom');
-
-    // to return your feed as a string set second param to -1
-    // $xml = $feed->render('atom', -1);
-
-});
+// Generate RSS feed
+header('Content-Type: application/rss+xml; charset=utf-8');
+echo $feed->render('rss');
 ```
 
-### How to generate link to your feed
+## RSS vs Atom
+
+You can generate both RSS and Atom feeds with the same data:
 
 ```php
-// between your <head></head> tags
+// Generate RSS 2.0 feed
+$rssXml = $feed->render('rss');
 
-// params: url, format (or custom type), title (optional), language (optional)
-Feed::link(url('feed'), 'atom', 'My Feed', 'en');
-
-// example with custom type
-Feed::link(url('feed'), 'text/xml');
+// Generate Atom 1.0 feed  
+$atomXml = $feed->render('atom');
 ```
+
+## Adding Multiple Items at Once
+
+For better performance when adding many items:
+
+```php
+$items = [
+    [
+        'title' => 'Post 1',
+        'author' => 'Author 1',
+        'link' => 'https://example.com/post-1',
+        'pubdate' => '2025-01-01T12:00:00Z',
+        'description' => 'First post content'
+    ],
+    [
+        'title' => 'Post 2', 
+        'author' => 'Author 2',
+        'link' => 'https://example.com/post-2',
+        'pubdate' => '2025-01-02T12:00:00Z',
+        'description' => 'Second post content'
+    ]
+];
+
+$feed->addItems($items);
+```
+
+## Item Properties
+
+Each feed item supports these properties:
+
+- **`title`** *(required)* - The item title
+- **`link`** *(required)* - The item URL
+- **`description`** *(required)* - The item description/content
+- **`author`** - The item author
+- **`pubdate`** - Publication date (ISO 8601 format recommended)
+- **`guid`** - Unique identifier (defaults to link if not provided)
+- **`category`** - Categories (array or single string)
+- **`enclosure`** - Media enclosure (for podcasts, videos, etc.)
+
+## Feed Metadata Methods
+
+Configure your feed with these methods:
+
+```php
+$feed->setTitle('Feed Title');              // Required
+$feed->setDescription('Feed Description');  // Required  
+$feed->setLink('https://example.com');      // Required
+$feed->setLanguage('en');                   // Optional, defaults to 'en'
+$feed->setDateFormat('datetime');           // Optional: 'datetime', 'timestamp', or 'carbon'
+```
+
+## Date Formats
+
+The package supports multiple date formats:
+
+```php
+// ISO 8601 (recommended)
+'pubdate' => '2025-01-15T10:00:00Z'
+
+// RFC 2822 
+'pubdate' => 'Mon, 15 Jan 2025 10:00:00 +0000'
+
+// Unix timestamp
+'pubdate' => 1736942400
+
+// DateTime object
+'pubdate' => new DateTime('2025-01-15 10:00:00')
+```
+
+## Complete Example
+
+Here's a complete example that creates a feed from a database:
+
+```php
+<?php
+require 'vendor/autoload.php';
+
+use Rumenx\Feed\FeedFactory;
+use PDO;
+
+// Database connection
+$pdo = new PDO('mysql:host=localhost;dbname=blog', $username, $password);
+
+// Create feed
+$feed = FeedFactory::create();
+$feed->setTitle('My Blog - Latest Posts');
+$feed->setDescription('The latest posts from my blog');
+$feed->setLink('https://myblog.com');
+$feed->setLanguage('en');
+
+// Get latest posts from database
+$stmt = $pdo->prepare('
+    SELECT title, author, slug, created_at, excerpt 
+    FROM posts 
+    WHERE published = 1 
+    ORDER BY created_at DESC 
+    LIMIT 20
+');
+$stmt->execute();
+$posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Add posts to feed
+foreach ($posts as $post) {
+    $feed->addItem([
+        'title' => $post['title'],
+        'author' => $post['author'],
+        'link' => 'https://myblog.com/posts/' . $post['slug'],
+        'pubdate' => $post['created_at'],
+        'description' => $post['excerpt']
+    ]);
+}
+
+// Output RSS feed
+header('Content-Type: application/rss+xml; charset=utf-8');
+echo $feed->render('rss');
+```
+
+## Next Steps
+
+- Learn about [Caching](./caching) to improve performance
+- See [Laravel Examples](./laravel) for framework-specific usage
+- Check out [Multiple Feeds](./multiple-feeds) for different content types
+- Explore [Custom Views](./custom-views) for custom templates
