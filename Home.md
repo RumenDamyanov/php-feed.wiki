@@ -20,7 +20,7 @@ This directory contains comprehensive examples showing how to use the php-feed p
 ### Complete Applications
 - **[Blog Feed Example](./blog-feed)** - Complete blog feed implementation
 - **[News Feed Example](./news-feed)** - Multi-category news feed
-- **[E-commerce Feed](./ecommerce-feed)** - Product feeds for e-commerce
+- **[E-commerce Feed](./e-commerce-feed)** - Product feeds for e-commerce
 
 ## 🚀 Quick Start
 
