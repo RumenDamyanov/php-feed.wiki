@@ -47,8 +47,6 @@ echo $feed->render('rss');
 
 ## 📚 Documentation
 
-For complete API documentation, see the main [README.md](../README.md) file.
-
 ## 🆕 What's New in v1.0
 
 All examples have been updated for the new framework-agnostic architecture:
