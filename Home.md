@@ -1,14 +1,29 @@
-# php-feed
+# 📰 php-feed
 
 Generate RSS 2.0 and Atom 1.0 feeds from PHP 8.3 or newer. Create a feed with `FeedFactory::create()`, add entries with `addItem()`, and render with `render('rss')` or `render('atom')`. JSON feeds are not supported.
 
-Committed examples:
+## 📚 Guides
 
-- [Basic feed](https://github.com/RumenDamyanov/php-feed/blob/master/examples/basic-feed.md)
-- [Laravel](https://github.com/RumenDamyanov/php-feed/blob/master/examples/laravel.md)
-- [Symfony](https://github.com/RumenDamyanov/php-feed/blob/master/examples/symfony.md)
-- [Plain PHP](https://github.com/RumenDamyanov/php-feed/blob/master/examples/plain-php.md)
-- [Caching](https://github.com/RumenDamyanov/php-feed/blob/master/examples/caching.md)
-- [Custom views](https://github.com/RumenDamyanov/php-feed/blob/master/examples/custom-views.md)
+### 🚀 Getting started
+- ⚡ **[Basic Feed](basic-feed)** — The shortest RSS and Atom example
+- 🐘 **[Plain PHP](plain-php)** — No framework required
+- 🔗 **[Feed Links](feed-links)** — Discovery links for a page head
 
-Repository: <https://github.com/RumenDamyanov/php-feed>
+### 🔌 Frameworks
+- 🔺 **[Laravel](laravel)** — Controllers and responses
+- 🎼 **[Symfony](symfony)** — Controllers and responses
+
+### ✨ Features
+- ⚡ **[Caching](caching)** — Cache a rendered feed
+- 🎨 **[Custom Views](custom-views)** — Your own templates
+- 📚 **[Multiple Feeds](multiple-feeds)** — More than one feed in an app
+- 🔧 **[Advanced Features](advanced-features)** — Categories, enclosures, and the rest
+
+### 🏗️ Applications
+- 📝 **[Blog](blog-feed)** — Posts as a feed
+- 📡 **[News](news-feed)** — Several news sections
+- 🛒 **[E-commerce](ecommerce-feed)** — A product feed
+
+## 🔗 Elsewhere
+- 💻 [Repository](https://github.com/RumenDamyanov/php-feed)
+- 📦 [Packagist](https://packagist.org/packages/rumenx/php-feed)
