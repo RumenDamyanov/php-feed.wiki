@@ -1,6 +1,6 @@
 # 📰 php-feed
 
-Generate RSS 2.0 and Atom 1.0 feeds from PHP 8.3 or newer. Create a feed with `FeedFactory::create()`, add entries with `addItem()`, and render with `render('rss')` or `render('atom')`. JSON feeds are not supported.
+Generate RSS 2.0, Atom 1.0, and JSON Feed 1.1 from PHP 8.3 or newer. Create a feed with `FeedFactory::create()`, add entries with `addItem()`, and render with `render('rss')`, `render('atom')`, or `render('json')`.
 
 ## 📚 Guides
 
@@ -8,6 +8,7 @@ Generate RSS 2.0 and Atom 1.0 feeds from PHP 8.3 or newer. Create a feed with `F
 - ⚡ **[Basic Feed](basic-feed)** — The shortest RSS and Atom example
 - 🐘 **[Plain PHP](plain-php)** — No framework required
 - 🔗 **[Feed Links](feed-links)** — Discovery links for a page head
+- 📰 **[JSON Feed](json-feed)** — `toJsonFeed()` and `application/feed+json`
 
 ### 🔌 Frameworks
 - 🔺 **[Laravel](laravel)** — Controllers and responses

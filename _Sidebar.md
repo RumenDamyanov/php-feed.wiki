@@ -6,6 +6,7 @@
 - ⚡ [Basic Feed](basic-feed)
 - 🐘 [Plain PHP](plain-php)
 - 🔗 [Feed Links](feed-links)
+- 📰 [JSON Feed](json-feed)
 
 ### 🔌 Frameworks
 
